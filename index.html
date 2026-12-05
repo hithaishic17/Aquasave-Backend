@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaSave | Smart Water Management</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">💧 AquaSave</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#alerts">Alerts</a>
+        <a href="#tips">Tips</a>
+        <a href="#about">About</a>
+        <a href="login.html">Login</a>
+    </nav>
+
+    <a href="#dashboard" class="nav-btn">Get Started</a>
+</header>
+
+<!-- HOME SECTION -->
+<section id="home" class="hero">
+    <div class="hero-content">
+        <span class="tag">SMART WATER MANAGEMENT</span>
+        <h1>Every Drop Counts.<br>
+            <span>Save Water, Save Life.</span>
+        </h1>
+        <p>
+            Monitor your water consumption, detect unusual usage
+            and make every drop count with AquaSave.
+        </p>
+
+        <a href="#dashboard" class="primary-btn">Explore Dashboard →</a>
+    </div>
+
+    <div class="hero-image">
+        💧
+        <div class="water-circle">SAVE<br>WATER</div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+    <h2>Why Choose AquaSave?</h2>
+    <p class="section-subtitle">Smart solutions for a sustainable future</p>
+
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Water Monitoring</h3>
+            <p>Track your daily water consumption.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🚨</div>
+            <h3>Leak Detection</h3>
+            <p>Identify unusual water usage and get alerts.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🌱</div>
+            <h3>Save Water</h3>
+            <p>Get recommendations to reduce water wastage.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📈</div>
+            <h3>Analytics</h3>
+            <p>Understand your water usage trends.</p>
+        </div>
+    </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="dashboard-section">
+    <div class="section-heading">
+        <div>
+            <span class="tag">SMART MONITORING</span>
+            <h2>Water Dashboard</h2>
+            <p>Monitor your water consumption at a glance.</p>
+        </div>
+        <span class="status">● System Online</span>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">💧</div>
+            <p>Today's Usage</p>
+            <h2 id="todayUsage">250 L</h2>
+            <small>Daily consumption</small>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🌱</div>
+            <p>Water Saved</p>
+            <h2 id="waterSaved">50 L</h2>
+            <small>Illustrative estimate</small>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🛡️</div>
+            <p>Leak Status</p>
+            <h2 id="leakStatus">Normal</h2>
+            <small id="leakDescription">No unusual usage</small>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">⭐</div>
+            <p>Saving Score</p>
+            <h2 id="savingScore">80/100</h2>
+            <small>Demo score</small>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="panel chart-panel">
+            <h3>Weekly Water Consumption</h3>
+            <p>Water usage in litres</p>
+            <canvas id="waterChart"></canvas>
+        </div>
+
+        <div class="panel">
+            <h3>Check Water Usage</h3>
+            <p>Enter a reading to test the monitoring system.</p>
+
+            <label for="usageInput">Current water usage (litres)</label>
+            <input type="number" id="usageInput" placeholder="Enter litres" min="0">
+
+            <button class="primary-btn full-btn" onclick="checkUsage()">
+                Analyze Usage
+            </button>
+
+            <div id="analysisResult" class="result">
+                Waiting for water usage data...
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ALERTS -->
+<section id="alerts" class="alerts-section">
+    <h2>Water Alerts & Notifications</h2>
+    <p class="section-subtitle">Stay informed about unusual water consumption.</p>
+
+    <div id="alertBox" class="alert-box normal-alert">
+        <span>✅</span>
+        <div>
+            <h3>System Status: Normal</h3>
+            <p>No unusual water usage detected in the demo.</p>
+        </div>
+    </div>
+</section>
+
+<!-- TIPS -->
+<section id="tips" class="tips-section">
+    <h2>Smart Water Saving Tips</h2>
+    <p class="section-subtitle">Small actions make a big difference.</p>
+
+    <div class="tips-grid">
+        <div class="tip-card">
+            <span>🚿</span>
+            <h3>Shorter Showers</h3>
+            <p>Keep showers short to reduce unnecessary water use.</p>
+        </div>
+
+        <div class="tip-card">
+            <span>🚰</span>
+            <h3>Close Taps</h3>
+            <p>Turn off taps when water is not needed.</p>
+        </div>
+
+        <div class="tip-card">
+            <span>🔧</span>
+            <h3>Fix Leaks</h3>
+            <p>Repair leaking taps and pipes promptly.</p>
+        </div>
+
+        <div class="tip-card">
+            <span>🌧️</span>
+            <h3>Rainwater Harvesting</h3>
+            <p>Collect rainwater for suitable non-drinking uses.</p>
+        </div>
+    </div>
+</section>
+
+<!-- IMPACT -->
+<section class="impact">
+    <h2>Our Mission: A Water-Secure Future</h2>
+    <p>
+        AquaSave encourages responsible water usage through
+        monitoring, awareness and smart recommendations.
+    </p>
+
+    <div class="impact-grid">
+        <div>
+            <h3>24/7</h3>
+            <p>Monitoring concept</p>
+        </div>
+        <div>
+            <h3>Smart</h3>
+            <p>Usage analysis</p>
+        </div>
+        <div>
+            <h3>One Goal</h3>
+            <p>Save every drop</p>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about-section">
+    <h2>About AquaSave</h2>
+    <p>
+        AquaSave is a smart water conservation project designed
+        to monitor water consumption, identify unusual usage
+        patterns and encourage sustainable water management.
+    </p>
+
+    <h3>Our Objectives</h3>
+    <ul>
+        <li>Promote responsible water consumption.</li>
+        <li>Identify abnormal water usage.</li>
+        <li>Reduce water wastage.</li>
+        <li>Encourage sustainable living.</li>
+    </ul>
+</section>
+
+<footer>
+    <h2>💧 AquaSave</h2>
+    <p>Every Drop Counts. Save Water, Save Our Future.</p>
+    <p>Created for HackBites 4.0 | Team AquaSave</p>
+    <p class="disclaimer">Demo website: displayed statistics are illustrative, not live sensor readings.</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
